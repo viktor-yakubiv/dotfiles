@@ -12,5 +12,5 @@ ZGENOM_HOME="$HOME/.local/share/zgenom"
 
 if ! [ -d "$ZGENOM_HOME" ]; then
 	info "Clonning Zgenom to `$ZGENOM_HOME`"
-	git clone https://github.com/jandamm/zgenom.git "$ZGENOME_HOME"
+	git clone https://github.com/jandamm/zgenom.git "$ZGENOM_HOME"
 fi
