@@ -1,0 +1,7 @@
+# AI assistant data (large, changes constantly, may contain sensitive snippets)
+/conversations/
+/prompts/
+
+# Installed/downloaded content that can be re-fetched
+/extensions/
+/themes/
