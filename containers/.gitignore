@@ -1,0 +1,6 @@
+# Registry credentials (base64-encoded tokens from `podman login`)
+/auth.json
+
+# Podman machine state (VM images, sockets, per-machine config) and definitions
+/podman/
+/podman-connections.json*
