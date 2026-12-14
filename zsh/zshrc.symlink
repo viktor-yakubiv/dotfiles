@@ -33,7 +33,7 @@ done
 
 # Load everything but the env and completion files
 source "$ZSH/functions.zsh"
-source "$ZSH/cdls.zsh"
+source "$ZSH/directories.zsh"
 for file in ${${config_files:#*/env.zsh}:#*/completion.zsh}; do
   source $file
 done
