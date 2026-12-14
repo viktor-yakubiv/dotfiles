@@ -1,5 +1,0 @@
-# MacOS-specific fonts
-cask "font-sf-pro"
-cask "font-sf-mono"
-cask "font-sf-compact"
-cask "font-new-york"

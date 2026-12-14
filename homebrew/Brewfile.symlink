@@ -1,0 +1,134 @@
+# In this Brewfile,
+# I first setup key packages to make the terminal work as usual,
+# i.e. theme and core working environment;
+# and then I install all the rest.
+
+# Shell
+brew "starship" # nice command line styling
+
+# JavaScript runtime
+# and package managemenet;
+# the most reliably installed from Homebrew
+tap "oven-sh/bun"
+brew "oven-sh/bun/bun", trusted: true
+brew "node"
+
+# Neovim
+brew "neovim"
+brew "fzf"     # Telescope uses `fzf`
+brew "ripgrep" # and `rg` for search
+
+# Some syntaxes, e.g. LaTeX can only be built from source
+# and require TreeSitter CLI
+brew "gcc"
+brew "tree-sitter"
+brew "tree-sitter-cli"
+
+# Productivity
+#
+# Extra utilities I use often.
+brew "b3sum"
+brew "cheat"
+brew "fswatch"
+brew "gh"
+brew "just"
+brew "yq"
+brew "htmlq"
+if OS.mac?
+  brew "pandoc"
+  brew "tree"
+  brew "qrencode"
+  brew "wget"
+
+  cask "qlmarkdown" # markdown previews in Finder
+end
+
+# Fonts
+cask "font-cascadia-code"
+cask "font-commit-mono"
+cask "font-fira-code"
+cask "font-fira-mono"
+cask "font-monaspace"
+cask "font-source-code-pro"
+if OS.mac?
+  # Installed on Linux but absent on MacOS
+  cask "font-dejavu"
+
+  # MacOS only fonts
+  cask "font-sf-pro"
+  cask "font-sf-mono"
+  cask "font-sf-compact"
+  cask "font-new-york"
+end
+
+# Keys, encryption, password management
+#
+# I encrypt passwords using GNU Privacy Guard
+# and use Gopass to help me with that.
+# Pinentry for MacOS provides nice system-wide GUI.
+if OS.mac?
+  brew "gnupg"
+  brew "pinentry-mac"
+  brew "gopass"
+  brew "ykman"
+end
+
+# Containers
+if OS.mac?
+  brew "podman"
+  brew "podman-compose"
+  brew "podlet"
+end
+
+# Keyboard
+if OS.mac?
+  brew "uv"
+  uv "zmk"
+  brew "cmake"
+  brew "west"
+end
+
+# Desktop
+if OS.mac?
+  # Terminal
+  #
+  # I have used iTerm for long time. When MacOS introduced automatic
+  # light/dirk appearance — my favourite feature of long time,
+  # iTerm did not support it, so I switched to default Terminal.
+  # When I started using Neovim, it did not work quite well with
+  # the Apple's Terminal, and I started using iTerm Beta 3.5 that supported
+  # syncing with system appearance. At some point, I got annoyed configuring
+  # iTerm and looked for alternatives.
+  #
+  # Now, I use Wezterm. It is configured in Lua and with 40 lines of code
+  # I could get far more than with endless hours of checking iTerm's UI.
+  cask "wezterm"
+
+  # TeXLive distribudion for MacOS,
+  # where I write papers time to time.
+  cask "mactex-no-gui"
+  tap "jolars/tap"
+  brew "jolars/tap/badness", trusted: true
+  cask "zotero" # I do a PdD research!
+
+  # Visual applications for rare preiew cases
+  cask "sublime-merge"
+  cask "sublime-text"
+
+  # Offline productivity/procrastination
+  #
+  # It appears that YouTube browser player uses more resources.
+  # For longer videos, it makes sense to download them and watch offline
+  # using system optimized player.
+  cask "iina" # best free and open source video player for Mac I tried
+  brew "exiftool"
+  brew "ffmpeg"
+  brew "yt-dlp"
+
+  # Communication
+  cask "signal" # secure messaging
+  cask "zoom" # conferencing time-to-time
+
+  # Tablet for drawing diagrams
+  cask "wacom-tablet"
+end

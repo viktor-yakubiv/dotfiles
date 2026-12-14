@@ -26,7 +26,6 @@ cask "wezterm"
 # For longer videos, it makes sense to download them and watch offline
 # using system optimized player.
 brew "yt-dlp"
-cask "transmission"
 brew "ffmpeg" # yt-dlp uses ffmpeg to convert between formats
 cask "iina" # best free and open source video player for Mac I tried
 
@@ -37,7 +36,6 @@ cask "firefox@developer-edition"
 # Applications
 cask "signal" # secure messaging
 cask "qlmarkdown" # markdown previews in Finder
-cask "figma@beta" # design work
 cask "zotero" # I do a PdD research!
 
 # I use external monitor and sit next to the winow.
