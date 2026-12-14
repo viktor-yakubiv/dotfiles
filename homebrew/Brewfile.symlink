@@ -2,6 +2,7 @@
 # I first setup key packages to make the terminal work as usual,
 # i.e. theme and core working environment;
 # and then I install all the rest.
+def OS.codespace? = ENV["CODESPACES"] == "true"
 
 # Shell
 brew "starship" # nice command line styling
@@ -44,12 +45,14 @@ if OS.mac?
 end
 
 # Fonts
-cask "font-cascadia-code"
-cask "font-commit-mono"
-cask "font-fira-code"
-cask "font-fira-mono"
-cask "font-monaspace"
-cask "font-source-code-pro"
+if not OS.codespace?
+  cask "font-cascadia-code"
+  cask "font-commit-mono"
+  cask "font-fira-code"
+  cask "font-fira-mono"
+  cask "font-monaspace"
+  cask "font-source-code-pro"
+end
 if OS.mac?
   # Installed on Linux but absent on MacOS
   cask "font-dejavu"
