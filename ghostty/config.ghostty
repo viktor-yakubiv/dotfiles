@@ -1,0 +1,9 @@
+font-family = Monaspace Neon NF
+font-size   = 14
+
+adjust-cell-height = 25%
+
+macos-icon  = xray
+theme       = dark:Catppuccin Frappe,light:Catppuccin Latte
+
+cursor-style-blink = false
